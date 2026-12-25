@@ -101,7 +101,7 @@ With the 5 m sender it costs about **₹8,650**, of which the sender is about �
 | EPDM rubber sheet, 2 mm, 150 × 150 mm | 1 | 80 (est.) |
 | Stainless screws for the cover and the stand, wall plugs, 3 m of outdoor cord, outdoor cable ties | | 136 (est.) |
 | **Printing and assembly** | | **700 (est.)** |
-| ASA filament, about 250 g; small screws as below; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 700 |
+| ASA filament, about 250 g; small screws as below; neutral-cure silicone, foam tape and soft foam that do not conduct, insulating tape, thin wire, heat-shrink | | 700 |
 
 **Screws**, all stainless steel:
 
@@ -229,9 +229,16 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it by USB first, without the battery, and load the program. Then unplug the USB, check the battery's polarity with a meter, and plug the battery in.
 
-**In the case:** the board lies on the tray, on 2.5 mm thick foam tape that does not conduct, held by the tray's cable ties. Use no screws there, because the battery is right below. **First cut every pin under the board to 2 mm or less, and put insulating tape over the heads of the tray's three steel screws.** Two of them lie right under the board, and a long pin that touches one could cause a short. The wires come up through the opening in the corner that the board leaves free. The hood from 25 December 2026, 23:00 India time, is 3 mm taller to give it room: `hood.stl` here is 38.4 mm high. The board fits in our 3D model without touching anything.
+**In the case:** use no screws for the board, because the battery is right below. The tray's cable tie slots cannot hold it either: use tape and a foam pad.
 
-In [Assembly](#assembly), leave out steps 1 to 3. In step 10, strap down the board in place of the loose ones, and press the plug onto the sender's cable **after** the cable is through the base, because the plug does not pass the hole.
+1. Cut every pin under the board to 2 mm or less. Put insulating tape over the heads of the tray's three steel screws. Two of them lie right under the board, and a long pin that touches one could cause a short.
+2. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. The wires come up through the opening in the corner that the board leaves free.
+3. Stick a pad of soft foam that does not conduct, about 10 × 15 mm, on the middle of the LoRa board, clear of the sunshade's nuts. It should be 1 to 1.5 mm thicker than the gap to the hood's roof. In our 3D model the gap is 3.9 mm, so the pad is 5 mm thick. Measure yours.
+4. Close the hood. It should touch the pad lightly and so keep the board down. If you have to press the hood to close it, the pad is too thick.
+
+The hood from 25 December 2026, 23:00 India time, is 3 mm taller to give the board room: `hood.stl` here is 38.4 mm high.
+
+In [Assembly](#assembly), leave out steps 1 to 3. In step 10, put in the board as above in place of the loose ones, and press the plug onto the sender's cable **after** the cable is through the base, because the plug does not pass the hole.
 
 **Not confirmed from a maker's drawing:** the height of the LoRa board's sockets (we took 8.5 mm), the thickness of both radio boards (1.2 mm), the pins of the fuse (5.1 mm apart), and the order of the SS8550's legs (1 B, 2 E, 3 C). Compare them with your parts before you order.
 
@@ -267,7 +274,7 @@ On a hand-wired unit, first [cut the D0 pin](#first-cut-the-d0-pin). Load the fi
 7. **Pull test.** Lay the plate across two trestles and tie a 5 kg weight to the cable below it, a hand's width above the floor, for an hour. Keep feet away. If the cable has moved in the gland, or the plate has bent or cracked, do not use it.
 8. Slide the stand and then the base onto the free end. Screw the base to the stand from below with four **M2.5 × 14 mm**, and the stand to the plate with four **4 × 20 mm** screws. Turn them until snug and no further.
 9. Leave enough cable inside to connect it, and put a cable tie around it inside the case, so that a pull does not reach the solder. **Leave the air tube open and without a kink**, in the dry case.
-10. Connect the sender. Strap the step-up board and the radio stack to the tray, side by side.
+10. Connect the sender. Put the two side by side on the tray: strap down the radio stack with a cable tie through the slots beside it, and stick the step-up board on foam tape that does not conduct. The other pair of slots is blocked by the battery's wall, so hold the step-up board down with a soft foam pad on top of it, 1 to 1.5 mm thicker than the gap to the hood's roof. Keep the pad clear of the small screw and of the sunshade's nuts.
 11. When all soldering is done, tape the battery to the base with the heat switch touching it. Screw the tray over them with **three M2.5 × 14 mm** screws.
 12. Stick the LoRa antenna flat inside the hood's long wall.
 13. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve, the screws and the cable's hole with neutral-cure silicone. **Keep silicone away from the air tube.** Let it dry for a day.
