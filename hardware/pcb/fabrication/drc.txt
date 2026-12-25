@@ -1,14 +1,8 @@
 ** Drc report for well_sensor.kicad_pcb **
-** Created on 2026-12-25T18:04:19+0000 **
+** Created on 2026-12-25T18:06:22+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 2 DRC violations **
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.2000 mm; actual 0.1063 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(116.0000 mm, 121.0000 mm): Zone 'GND F.Cu' [GND] on F.Cu, priority 0
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.2000 mm; actual 0.0761 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(116.0000 mm, 121.0000 mm): Zone 'GND F.Cu' [GND] on F.Cu, priority 0
+** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 
