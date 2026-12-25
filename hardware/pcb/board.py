@@ -10,14 +10,15 @@ for s in boardkit.kids(boardkit._libs["Regulator_Switching"], "symbol"):
             for pin in boardkit.kids(unit, "pin"):
                 if boardkit.bare(boardkit.kids(pin, "number")[0][1]) == "5": pin[1] = "passive"
 # The whole tray, but for the corner where the wires come up
-b = Board("well_sensor", "Well level sensor board",
+b = Board("well_sensor", "Well level sensor board", version="0.2",
           outline=[(-33, -20, 4.5), (34, -20, 4.5), (34, 20, 4.5), (-17.9, 20), (-17.9, 9.8, 0), (-33, 9.8)],
           notes=["Pins as in well_sensor.ino: D6 HIGH = sender on, D0 sender's current across 100 ohm.",
                  "15 V is set by R7 and R8: 0.6 V x (1 + 240k / 10k). Nothing to adjust."])
-b.core(xiao=(21.6, 9.6), wio=(21.6, -9.0), rot=-90, d0="LEVEL", d6="SENDER_ON", d7=None)
-b.battery(plug=(-15.3, 14.0), fet=(15.2, 10.4), res=(15.4, 6.8))
-b.solar(panel=(-7.8, 13.9), switch=(0.6, 13.9), zener=(17.6, -6.4), schottky=(21.2, -6.4), zener_rot=90, schottky_rot=90)
-b.radio_caps(c10u=(29.4, -5.0), c100n=(25.5, -9.2), rot10=90)
+# The radio boards' pins keep clear of the tray's steel screw heads at (31, 15.5) and (31, -15.5): don't move them outward
+b.core(xiao=(19.4, 9.6), wio=(19.4, -9.0), rot=-90, d0="LEVEL", d6="SENDER_ON", d7=None)
+b.battery(plug=(-15.3, 14.0), fet=(13.0, 10.4), res=(13.2, 6.4))
+b.solar(panel=(-7.8, 13.9), switch=(0.6, 13.9), zener=(15.8, -6.4), schottky=(19.4, -6.4), zener_rot=90, schottky_rot=90)
+b.radio_caps(c10u=(27.6, -5.0), c100n=(23.7, -9.2), rot10=90)
 
 S = "Switches the battery to the step-up converter"
 b.add("Q2", "Transistor_BJT:SS8550", "Package_TO_SOT_SMD:SOT-23", "SS8550", {1: "Q2_B", 2: "BAT+", 3: "BOOST_PWR"}, (3.0, 4.6), 180, "SS8550", "PNP transistor, SOT-23, pins 1 B, 2 E, 3 C", S)

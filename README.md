@@ -189,7 +189,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free.
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
 > [!IMPORTANT]
-> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. **Use version 0.2 only.** In version 0.1, two pins came too close to the tray's screws. The version is printed on the back.
 
 **What is different from the hand wiring**
 
@@ -229,7 +229,7 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it by USB first, without the battery, and load the program. Then unplug the USB, check the battery's polarity with a meter, and plug the battery in.
 
-**In the case:** the board lies on the tray, on 2.5 mm thick foam tape that does not conduct, held by the tray's cable ties. Use no screws there, because the battery is right below. The wires come up through the opening in the corner that the board leaves free. The hood from 25 December 2026, 23:00 India time, is 3 mm taller to give it room: `hood.stl` here is 38.4 mm high. The board fits in our 3D model without touching anything.
+**In the case:** the board lies on the tray, on 2.5 mm thick foam tape that does not conduct, held by the tray's cable ties. Use no screws there, because the battery is right below. **First cut every pin under the board to 2 mm or less, and put insulating tape over the heads of the tray's three steel screws.** Two of them lie right under the board, and a long pin that touches one could cause a short. The wires come up through the opening in the corner that the board leaves free. The hood from 25 December 2026, 23:00 India time, is 3 mm taller to give it room: `hood.stl` here is 38.4 mm high. The board fits in our 3D model without touching anything.
 
 In [Assembly](#assembly), leave out steps 1 to 3. In step 10, strap down the board in place of the loose ones, and press the plug onto the sender's cable **after** the cable is through the base, because the plug does not pass the hole.
 
