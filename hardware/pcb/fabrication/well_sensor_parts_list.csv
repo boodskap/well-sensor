@@ -5,7 +5,7 @@ Comment,Designator,Footprint,Manufacturer part or type,Description,Qty,LCSC part
 10uF,"C4,C5",C_1206_3216Metric,10uF X5R 35 V 1206,"Ceramic capacitor 10uF, X5R 35 V, 1206",2,,board maker or by hand
 5.1V 1W,D1,D_SMA,1SMA4733A,"Zener diode 5.1 V 1 W, SMA",1,,board maker or by hand
 SS14,"D2,D3",D_SMA,SS14,"Schottky diode 40 V 1 A, SMA,Schottky diode 40 V 1 A, SMA (1N5819 type)",2,,board maker or by hand
-SMAJ16A,D4,D_SMA,SMAJ16A,"Surge diode 16 V, one way, SMA",1,,board maker or by hand
+SMAJ16A,"D4,D5",D_SMA,SMAJ16A,"Surge diode 16 V, one way, SMA",2,,board maker or by hand
 50mA 60V,F1,Fuse_BelFuse_0ZRE0005FF_L8.3mm_W3.8mm,RXEF005,"Resettable fuse, 50 mA hold, 60 V, pins 5.1 mm apart",1,,board maker or by hand
 BATTERY,J1,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,B2B-PH-K-S,"JST PH socket, 2 pins, upright",1,,by hand
 SOLAR,J2,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,B2B-XH-A,"JST XH socket, 2 pins, upright",1,,by hand

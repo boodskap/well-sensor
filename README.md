@@ -189,14 +189,14 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free.
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
 > [!IMPORTANT]
-> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. **Use version 0.2 only.** In version 0.1, two pins came too close to the tray's screws. The version is printed on the back.
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. **Use version 0.3.** In version 0.1, two pins came too close to the tray's screws, and version 0.2 has only one of the two surge diodes. The version is printed on the back.
 
 **What is different from the hand wiring**
 
 - The step-up converter is on the board, and two resistors set it to 15 V. There is no screw to turn.
 - The D0 pin does not have to be cut, because D0 is not joined to the LoRa board here.
 - A transistor (AO3401A) is meant to keep a reversed battery away from the XIAO. Still check the polarity with a meter.
-- The surge diode is an SMAJ16A in place of the P6KE18A. Every plug has its own size or number of pins.
+- The surge diode is an SMAJ16A (D4) in place of the P6KE18A. A second one (D5) guards the cable's return wire, which the hand wiring does not have. Both are meant for static and distant lightning, not for a direct or near strike. Every plug has its own size or number of pins.
 
 **Files**, all in [`hardware/pcb`](hardware/pcb):
 
@@ -403,7 +403,7 @@ If the program hangs, a watchdog in the chip restarts it within 15 minutes, whic
 - **More water than the range** gives `sensor_fault` and no level. After heavy rain, take a fault as a possible high level. Much more water than the sender withstands can destroy it.
 - **Hard or muddy water** can block the small holes at the sender's tip, and the level then stops moving. Clean it once a year with water and a soft brush, and never poke into the holes.
 - **Salty water** eats even 316L steel over time. Ask the seller for titanium instead.
-- **Lightning.** The surge diode is meant for small surges only. A strike near the well can destroy the sensor, and we have not tested any surge.
+- **Lightning.** The surge diodes are meant for small surges only. A strike near the well can destroy the sensor, and we have not tested any surge.
 - **Water in the cable's air tube** makes the readings drift. The case sheds rain but is not sealed, and well air is damp. A maker would add a drying cartridge.
 - **The hole is closed by a rubber gasket and a nylon gland.** That should keep out rain, dirt and insects. It is not a certified sanitary well seal, and it does not hold back a flood. Water drops that form under the cover can touch the plate's printed neck and fall into the well. If that is not acceptable for drinking water, have the plate made from a food-grade material.
 - **Strength is only simulated,** for ASA prints at 60 °C with the settings above. Our goal was an estimated margin of 2, and the weakest results were 2.3 for a brief push of 100 N (about 10 kg) on the case, 3.7 for a brief pull of 200 N on the cable, and 2.2 for 3 kg hanging on it for ten years. No print was tested, and one with badly bonded layers can break at once at less than that push. The grip of the gland on your cable, the screws, the plugs, the cover and the case were left out. That is why the pull test and the two cable ties matter.

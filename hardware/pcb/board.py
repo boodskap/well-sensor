@@ -10,7 +10,7 @@ for s in boardkit.kids(boardkit._libs["Regulator_Switching"], "symbol"):
             for pin in boardkit.kids(unit, "pin"):
                 if boardkit.bare(boardkit.kids(pin, "number")[0][1]) == "5": pin[1] = "passive"
 # The whole tray, but for the corner where the wires come up
-b = Board("well_sensor", "Well level sensor board", version="0.2",
+b = Board("well_sensor", "Well level sensor board", version="0.3",
           outline=[(-33, -20, 4.5), (34, -20, 4.5), (34, 20, 4.5), (-17.9, 20), (-17.9, 9.8, 0), (-33, 9.8)],
           notes=["Pins as in well_sensor.ino: D6 HIGH = sender on, D0 sender's current across 100 ohm.",
                  "15 V is set by R7 and R8: 0.6 V x (1 + 240k / 10k). Nothing to adjust."])
@@ -41,7 +41,9 @@ b.res("R8", "10k", {1: "FB", 2: "GND"}, (-4.6, -9.4), 0, block=U)
 W = "Level sender in the well, 4 to 20 mA"
 b.add("F1", "Device:Polyfuse", "Fuse:Fuse_BelFuse_0ZRE0005FF_L8.3mm_W3.8mm", "50mA 60V", {1: "V15_PWR", 2: "SENDER_PWR"}, (-16.6, -11.6), 180, "RXEF005", "Resettable fuse, 50 mA hold, 60 V, pins 5.1 mm apart", W)
 b.add("D4", "Diode:SMAJ16A", "Diode_SMD:D_SMA", "SMAJ16A", {1: "SENDER_PWR", 2: "GND"}, (-20.6, -4.6), 90, "SMAJ16A", "Surge diode 16 V, one way, SMA", W)
-b.res("R9", "100", {1: "SENSE", 2: "GND"}, (-21.0, 3.6), 90, "1206", block=W)
+b.res("R9", "100", {1: "SENSE", 2: "GND"}, (-18.6, 2.5), 90, "1206", block=W)
+# The same on the return wire. 16 V, so that a shorted sender (15 V, until F1 opens) does not burn it
+b.add("D5", "Diode:SMAJ16A", "Diode_SMD:D_SMA", "SMAJ16A", {1: "SENSE", 2: "GND"}, (-22.8, 4.0), 90, "SMAJ16A", "Surge diode 16 V, one way, SMA", W)
 b.res("R10", "47k", {1: "SENSE", 2: "LEVEL"}, (-17.4, 6.4), 0, block=W)
 b.cap("C6", "100nF", {1: "LEVEL", 2: "GND"}, (3.0, -8.4), 0, "0805", "X7R 16 V", W)
 b.jst("J4", "XH", 4, "SENDER", {1: "SENDER_PWR", 2: None, 3: "SENSE", 4: "GND"}, (-29.4, -3.2), 90, {1: "+", 3: "-", 4: "SCR"}, W)
