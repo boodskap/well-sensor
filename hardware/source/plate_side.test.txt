@@ -9,11 +9,11 @@
  ],
  "partMaterial": "ASA",
  "madeFor": {
-  "loads": "source=dz265z32166136261;axis=z;parts=5gjkq,1,0 acm94,1,0 ae5xe,1,0 bo0cc,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 k78i2,1,1 mjtdy,1,1 ojxsz,1,0 pqqrd,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0;k78i2:contact=-70,70,-57,57 -70,70,-23,23 -14,12,12,12;mjtdy:contact=-70,70,-11,11 -70,70,-9.5,9.5 -14,12,3,12;pqqrd:contact=-70,70,-69.9,70 -70,70,-70,70 -14,12,-2,0;pqqrd:material=EPDM rubber;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;stand.room_h @ stand.room_h:mm1:46 @ stand.room_h=46;5gjkq:layout=3400,0,0,0,86.7,140,140,26;k78i2:layout=6160,0,0,0,39,140,140,26;#=1fztwif",
+  "loads": "source=d1cci1bf2166136261;axis=z;parts=5gjkq,1,0 acm94,1,0 ae5xe,1,0 bo0cc,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 k78i2,1,1 mjtdy,1,1 ojxsz,1,0 pqqrd,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0;k78i2:contact=-70,70,-57,57 -70,70,-23,23 -14,12,12,12;mjtdy:contact=-70,70,-11,11 -70,70,-9.5,9.5 -14,12,3,12;pqqrd:contact=-70,70,-69.9,70 -70,70,-70,70 -14,12,-2,0;pqqrd:material=EPDM rubber;hood.top @ hood.top:mm1:41.4 @ hood.top=41.4;stand.room_h @ stand.room_h:mm1:46 @ stand.room_h=46;5gjkq:layout=3400,0,0,0,88.2,140,140,26;k78i2:layout=6160,0,0,0,39,140,140,26;#=1srx72d",
   "touches": "0=0;1=0;2=0;3=0;4=1;4:pqqrd=1;5=0",
   "strength": "formed=",
-  "answer": "source=dz265z32166136261;axis=z;solid=1020811865;strength=659105551;up=[0,0,1];asked=2278209507;seconds=25",
-  "edges": "19pmdmt=x 0~0 -48.65~48.65 middle min0:-7.9 max0:7.9,y 0~0 -17.65~17.65 middle min0:-7.9 max0:7.9,z 102.4~102.4 2~12 near max:12 max:12|gland_hole hole [0,0,-1] from [-7.9,-7.9,8] to [7.9,7.9,12] 0t7z-lpm3-79-@97su"
+  "answer": "source=d1cci1bf2166136261;axis=z;solid=1020811865;strength=659105551;up=[0,0,1];asked=2234935441;seconds=35",
+  "edges": "ncs6c0=x 0~0 -48.65~48.65 middle min0:-7.9 max0:7.9,y 0~0 -17.65~17.65 middle min0:-7.9 max0:7.9,z 107.4~107.4 2~12 near max:12 max:12|gland_hole hole [0,0,-1] from [-7.9,-7.9,8] to [7.9,7.9,12] 0t7z-lpm3-79-@97su"
  },
  "partBox": [
   [-70,-70,-14],
@@ -65,7 +65,7 @@
     "stand_pilots hole [0,0,-1] from [-48.65,14.35,2] to [-45.35,17.65,12] 0t7z-bkrc-314-6l53-wxdt-@it0l",
     "stand_pilots hole [0,0,-1] from [45.35,14.35,2] to [48.65,17.65,12] 0t7z-seke-314-iwpu-o0n6-@dovi"
    ],
-   "through": [0,0,"102.4 mm"],
+   "through": [0,0,"107.4 mm"],
    "force": ["100 N",0,0],
    "supports": false
   }

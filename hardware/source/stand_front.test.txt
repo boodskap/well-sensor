@@ -9,11 +9,11 @@
  ],
  "partMaterial": "ASA",
  "madeFor": {
-  "loads": "source=dz265z32166136261;axis=z;parts=5gjkq,1,0 acm94,1,0 ae5xe,1,0 bo0cc,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 mjtdy,1,1 ojxsz,1,1 pqqrd,1,0 rvfg0,1,0 rya5l,1,1 stak5,1,0 uojy0,5,0;mjtdy:contact=-57,57,-11,11 -23,23,-9.5,9.5 0,54,0,21;ojxsz:contact=-57,57,-37,37 -23,23,-23,23 0,54,54,54;rya5l:contact=-57,57,-57,57 -23,23,-23,23 0,54,0,0;rya5l:material=ASA;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;base.width @ base.width:mm1:46 @ base.width=46;ojxsz:layout=3400,0,0,0,58.6,114,46,54;5gjkq:layout=3400,0,0,0,74.7,114,46,54;#=q83jls",
+  "loads": "source=d1cci1bf2166136261;axis=z;parts=5gjkq,1,0 acm94,1,0 ae5xe,1,0 bo0cc,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 mjtdy,1,1 ojxsz,1,1 pqqrd,1,0 rvfg0,1,0 rya5l,1,1 stak5,1,0 uojy0,5,0;mjtdy:contact=-57,57,-11,11 -23,23,-9.5,9.5 0,54,0,21;ojxsz:contact=-57,57,-37,37 -23,23,-23,23 0,54,54,54;rya5l:contact=-57,57,-57,57 -23,23,-23,23 0,54,0,0;rya5l:material=ASA;hood.top @ hood.top:mm1:41.4 @ hood.top=41.4;base.width @ base.width:mm1:46 @ base.width=46;ojxsz:layout=3400,0,0,0,58.6,114,46,54;5gjkq:layout=3400,0,0,0,76.2,114,46,54;#=atlx4u",
   "touches": "0=0;1=0;2=0;3=0;4=1;4:rya5l=1;5=1;5:rya5l=1;6=0",
   "strength": "formed=",
-  "answer": "source=dz265z32166136261;axis=z;solid=2283590000;strength=3573874167;up=[0,0,1];asked=329011618;seconds=17",
-  "edges": "1pp1a3i=x 0~0 -16.4~16.4 middle min0:-6 max0:6,y 0~0 -17.4~17.4 middle min0:-6 max0:6,z 92.4~92.4 46~54 near max:54 max:54|cable_hole hole [0,0,-1] from [-6,-6,46] to [6,6,54] 0t7z-lpm3-209-@fo7x"
+  "answer": "source=d1cci1bf2166136261;axis=z;solid=2283590000;strength=3573874167;up=[0,0,1];asked=2458996892;seconds=18",
+  "edges": "t2lfgh=x 0~0 -16.4~16.4 middle min0:-6 max0:6,y 0~0 -17.4~17.4 middle min0:-6 max0:6,z 95.4~95.4 46~54 near max:54 max:54|cable_hole hole [0,0,-1] from [-6,-6,46] to [6,6,54] 0t7z-lpm3-209-@fo7x"
  },
  "partBox": [
   [-57,-23,0],
@@ -72,7 +72,7 @@
     "case_screws hole [0,0,-1] from [13.6,-17.4,46] to [16.4,-14.6,54] 0t7z-em1k-314-x10l-5p57-@yekl",
     "case_screws hole [0,0,-1] from [13.6,14.6,46] to [16.4,17.4,54] 0t7z-seke-314-bbxg-ll88-@lbu8"
    ],
-   "through": [0,0,"92.4 mm"],
+   "through": [0,0,"95.4 mm"],
    "force": [0,"100 N",0],
    "supports": false
   }

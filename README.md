@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Is your well suitable?](#is-your-well-suitable) · [Choosing the sender](#choosing-the-sender) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting it to the well](#fitting-it-to-the-well) · [Setting it up](#setting-it-up) · [Check it](#check-it) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Is your well suitable?](#is-your-well-suitable) · [Choosing the sender](#choosing-the-sender) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting it to the well](#fitting-it-to-the-well) · [Setting it up](#setting-it-up) · [Check it](#check-it) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ![Exploded view of the well level sensor with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model, with the cable shown short. Small details on the bought parts are simplified, and yours may look different.
+The pictures are drawn from the 3D model, with the cable shown short and the hand-wired boards inside. Small details on the bought parts are simplified, and yours may look different.
 
 ## How it works
 
@@ -134,7 +134,7 @@ Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. The plate and 
 
 ## Wiring
 
-The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
+There are two ways to build it: wire it by hand as shown here, or use the [circuit board](#circuit-board). The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ![Wiring diagram with every part named](docs/images/wiring.png)
 
@@ -180,9 +180,64 @@ If the pin is not cut, the sensor should report `sensor_fault` and no level. We 
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**What is different from the hand wiring**
+
+- The step-up converter is on the board, and two resistors set it to 15 V. There is no screw to turn.
+- The D0 pin does not have to be cut, because D0 is not joined to the LoRa board here.
+- A transistor (AO3401A) is meant to keep a reversed battery away from the XIAO. Still check the polarity with a meter.
+- The surge diode is an SMAJ16A in place of the P6KE18A. Every plug has its own size or number of pins.
+
+**Files**, all in [`hardware/pcb`](hardware/pcb):
+
+| File | For |
+|---|---|
+| `well_sensor.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | Editing in KiCad 9 |
+| [`fabrication/well_sensor_gerbers.zip`](hardware/pcb/fabrication/well_sensor_gerbers.zip) | The board maker |
+| [`well_sensor_parts_list.csv`](hardware/pcb/fabrication/well_sensor_parts_list.csv), [`well_sensor_placement.csv`](hardware/pcb/fabrication/well_sensor_placement.csv) | Assembly. Whoever orders fills in the shop's part numbers and looks at each part's direction in the maker's preview |
+| [`well_sensor_schematic.pdf`](hardware/pcb/fabrication/well_sensor_schematic.pdf), [`well_sensor_assembly_drawing.pdf`](hardware/pcb/fabrication/well_sensor_assembly_drawing.pdf) | Reviewing and building |
+| `well_sensor.step` | The board in 3D |
+| `board.py`, `fit.json` | How the board was made and checked against the case |
+
+**To order:** 2 layers, 1.6 mm thick, lead-free finish. The maker can fit the small parts. The plugs and the two radio boards are soldered by hand.
+
+**Plugs:**
+
+| Plug | Type | For |
+|---|---|---|
+| J1 BATTERY | JST PH, 2 pins | The battery. Its + and − are printed beside it |
+| J2 SOLAR | JST XH, 2 pins | The panel |
+| J3 HEAT SW | JST XH, 3 pins | The heat switch, on the two outer pins |
+| J4 SENDER | JST XH, 4 pins | The sender: **+**, one pin left empty, **−**, and **SCR** for the cable's screen |
+
+**Putting it together**
+
+1. Solder the small parts, or have the board maker do it, then the four sockets.
+2. **Measure the 15 V before the radio boards go on.** Feed the battery socket from a bench supply at 3.7 V, limited to 0.3 A, plus to +. Join the hole of the XIAO's D6 pin to the supply's + for a moment. Between J4's + and SCR there should be 14.4 to 15.6 V. Take the wire away, and it should fall towards 0 V. If it does not, stop and look for the fault. Then take the supply off.
+3. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them to 2 mm or less.
+4. Solder two 1 × 7 pin rows for the LoRa board, and plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it by USB first, without the battery, and load the program. Then unplug the USB, check the battery's polarity with a meter, and plug the battery in.
+
+**In the case:** the board lies on the tray, on 2.5 mm thick foam tape that does not conduct, held by the tray's cable ties. Use no screws there, because the battery is right below. The wires come up through the opening in the corner that the board leaves free. The hood from 25 December 2026, 23:00 India time, is 3 mm taller to give it room: `hood.stl` here is 38.4 mm high. The board fits in our 3D model without touching anything.
+
+In [Assembly](#assembly), leave out steps 1 to 3. In step 10, strap down the board in place of the loose ones, and press the plug onto the sender's cable **after** the cable is through the base, because the plug does not pass the hole.
+
+**Not confirmed from a maker's drawing:** the height of the LoRa board's sockets (we took 8.5 mm), the thickness of both radio boards (1.2 mm), the pins of the fuse (5.1 mm apart), and the order of the SS8550's legs (1 B, 2 E, 3 C). Compare them with your parts before you order.
+
 ## Loading the firmware
 
-The program loads from the Arduino IDE over USB-C. **Cut the [D0 pin](#first-cut-the-d0-pin) before you join the boards, and fit the antenna before you power the radio.**
+The program loads from the Arduino IDE over USB-C. **On a hand-wired unit, cut the [D0 pin](#first-cut-the-d0-pin) before you join the boards. Always fit the antenna before you power the radio.**
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
@@ -196,7 +251,7 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Assembly
 
-First [cut the D0 pin](#first-cut-the-d0-pin), then load the firmware. **Do all of this on a table and not at the well.** Finish all soldering before the battery goes into the case. If the battery's plug is the wrong way round for yours, change it **one wire at a time**, so that the two bare ends can never touch.
+On a hand-wired unit, first [cut the D0 pin](#first-cut-the-d0-pin). Load the firmware. **Do all of this on a table and not at the well.** Finish all soldering before the battery goes into the case. If the battery's plug is the wrong way round for yours, change it **one wire at a time**, so that the two bare ends can never touch.
 
 **The step-up board**
 
@@ -344,7 +399,7 @@ If the program hangs, a watchdog in the chip restarts it within 15 minutes, whic
 - **Lightning.** The surge diode is meant for small surges only. A strike near the well can destroy the sensor, and we have not tested any surge.
 - **Water in the cable's air tube** makes the readings drift. The case sheds rain but is not sealed, and well air is damp. A maker would add a drying cartridge.
 - **The hole is closed by a rubber gasket and a nylon gland.** That should keep out rain, dirt and insects. It is not a certified sanitary well seal, and it does not hold back a flood. Water drops that form under the cover can touch the plate's printed neck and fall into the well. If that is not acceptable for drinking water, have the plate made from a food-grade material.
-- **Strength is only simulated,** for ASA prints at 60 °C with the settings above. Our goal was an estimated margin of 2, and the weakest results were 2.4 for a brief push of 100 N (about 10 kg) on the case, 3.7 for a brief pull of 200 N on the cable, and 2.2 for 3 kg hanging on it for ten years. No print was tested, and one with badly bonded layers can break at once at less than that push. The grip of the gland on your cable, the screws, the plugs, the cover and the case were left out. That is why the pull test and the two cable ties matter.
+- **Strength is only simulated,** for ASA prints at 60 °C with the settings above. Our goal was an estimated margin of 2, and the weakest results were 2.3 for a brief push of 100 N (about 10 kg) on the case, 3.7 for a brief pull of 200 N on the cable, and 2.2 for 3 kg hanging on it for ten years. No print was tested, and one with badly bonded layers can break at once at less than that push. The grip of the gland on your cable, the screws, the plugs, the cover and the case were left out. That is why the pull test and the two cable ties matter.
 - **Weight.** The sender and its cable may weigh up to 3 kg together. Weigh them.
 - **Battery.** Do not use a swollen, dented or unprotected cell.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
@@ -369,7 +424,7 @@ This design is free to take and improve. What we would do next:
 - Make the plate from stainless steel or moulded food-grade plastic, with a certified well seal and locks against tampering.
 - Add a drying cartridge for the air tube, a sealed plug for the cable, and proper surge protection with an earth.
 - Learn how fast each well refills, and tell the best time to pump. Warn when the water falls from year to year.
-- Replace the hand wiring with one circuit board. Give every unit its own radio key at the factory.
+- Make one board with its own certified radio module, in place of the carrier board and the two bought ones. Give every unit its own radio key at the factory.
 
 **Standards and approvals to look at** (a starting point: we have not checked the design against them)
 
@@ -393,7 +448,7 @@ This design is free to take and improve. What we would do next:
 |---|---|
 | [`firmware/well_sensor`](firmware/well_sensor) | The program. `well_sensor.ino` and `well_math.h` are about the well. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model, and the [circuit board](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
