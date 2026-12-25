@@ -1,0 +1,54 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "tray": "teal", "stand": "white", "well_plate": "blue", "gasket": "rubber", "gland": "dark",
+  "panel": "solar_panel", "battery": "lipo", "radio": "xiao_radio", "booster": "board", "heat_switch": "cream", "probe": "steel"
+ },
+ "cutaway": {
+  "cut": ["base", "hood", "tray", "shade", "spacers", "wire_sleeve", "stand", "well_plate", "gasket", "cover", "water", "panel"],
+  "plane": {"axis": "y", "at": 0, "remove": "-"},
+  "view": [0.12, -1, 0.22],
+  "scene": [
+   {"name": "cover", "cylinder": [105, 30], "axis": "z", "at": [0, 0, -83], "look": "wall", "holes": [{"at": [0, 0, -83], "radius": 17.5}]},
+   {"name": "cable_top", "cylinder": [3.8, 56], "axis": "z", "at": [0, 0, -14], "look": "black"},
+   {"name": "cable", "cylinder": [3.8, 140], "axis": "z", "at": [0, 0, -125], "look": "black"},
+   {"name": "water", "cylinder": [80, 130], "axis": "z", "at": [0, 0, -262], "look": "water"}
+  ],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery", "r"],
+   "hood": ["Printed hood", "sheds rain"],
+   "booster": ["Step-up board", "15 V for the sender", "l"],
+   "radio": ["XIAO + LoRa radio", "sends the level", "r"],
+   "battery": ["LiPo battery", "under the tray", "l"],
+   "stand": ["Stand", "room to reach the cable", "r"],
+   "gland": ["Cable gland", "holds the cable", "l"],
+   "well_plate": ["Well plate", "closes the hole", "r"],
+   "cover": ["Well cover", "35 mm hole", "l"],
+   "cable": ["Cable", "up to 30 m, drawn short", "r"],
+   "probe": ["Level sender", "feels the water above it", "l"],
+   "water": ["Water", "touches only bought parts", "r"]
+  }
+ },
+ "exploded": {
+  "view": [0.6, -1, 0.5],
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", ["booster", "radio"], "tray", ["battery", "heat_switch"], "base", "stand", "gland", "well_plate", "gasket", "probe"],
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
+   "shade": ["Sunshade", "printed"],
+   "spacers": ["Spacers, wire sleeve", "printed, air gap for cooling"],
+   "hood": ["Hood", "printed"],
+   "booster": ["Step-up board", "MT3608, set to 15 V", "l"],
+   "radio": ["XIAO + LoRa radio", "nRF52840, Wio-SX1262", "r"],
+   "tray": ["Tray", "printed"],
+   "battery": ["LiPo battery", "500 mAh, protected"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C"],
+   "base": ["Base", "printed"],
+   "stand": ["Stand", "printed"],
+   "gland": ["Cable gland", "PG9, with its nut"],
+   "well_plate": ["Well plate", "printed"],
+   "gasket": ["Gasket", "2 mm rubber"],
+   "probe": ["Level sender", "4 to 20 mA, stainless steel"]
+  }
+ }
+}

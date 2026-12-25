@@ -1,0 +1,13 @@
+partdown 3
+part "Gasket" {
+  material "EPDM rubber" (density: 1200 kg/m3)
+  color "#2c2c2e"
+  made by cut
+  use plate = part("well_plate.part")
+  param t = 2 mm in 1..4 mm "Thickness"
+  // Keeps rain, dirt and insects out of the well
+  sketch plan on xy { outline = circle(d: plate.plate_d) - circle(d: plate.neck_d + 4 mm) }
+  sheet = extrude(plan, t)
+  screws = hole(sheet.top, at: ring(center: [0, 0], d: plate.plate_d - 22 mm, count: 4, start: 45 deg), d: 6 mm)
+  frame top = place(sheet.top, at: [0, 0])
+}

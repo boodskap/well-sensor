@@ -1,0 +1,80 @@
+{
+ "title": "Case pushed sideways",
+ "format": "5.158",
+ "target": 2,
+ "body": "stand",
+ "inputs": [
+  "hood.top",
+  "base.width"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=dz265z32166136261;axis=z;parts=5gjkq,1,0 acm94,1,0 ae5xe,1,0 bo0cc,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 mjtdy,1,1 ojxsz,1,1 pqqrd,1,0 rvfg0,1,0 rya5l,1,1 stak5,1,0 uojy0,5,0;mjtdy:contact=-57,57,-11,11 -23,23,-9.5,9.5 0,54,0,21;ojxsz:contact=-57,57,-37,37 -23,23,-23,23 0,54,54,54;rya5l:contact=-57,57,-57,57 -23,23,-23,23 0,54,0,0;rya5l:material=ASA;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;base.width @ base.width:mm1:46 @ base.width=46;ojxsz:layout=3400,0,0,0,58.6,114,46,54;5gjkq:layout=3400,0,0,0,74.7,114,46,54;#=q83jls",
+  "touches": "0=0;1=0;2=0;3=0;4=1;4:rya5l=1;5=1;5:rya5l=1;6=0",
+  "strength": "formed=",
+  "answer": "source=dz265z32166136261;axis=z;solid=2283590000;strength=3573874167;up=[0,0,1];asked=3518398080;seconds=20",
+  "edges": "1pp1a3i=x 0~0 -16.4~16.4 middle min0:-6 max0:6,y 0~0 -17.4~17.4 middle min0:-6 max0:6,z 92.4~92.4 46~54 near max:54 max:54|cable_hole hole [0,0,-1] from [-6,-6,46] to [6,6,54] 0t7z-lpm3-209-@fo7x"
+ },
+ "partBox": [
+  [-57,-23,0],
+  [57,23,54]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "foot_screws hole [0,0,-1] from [-49.25,-18.25,0] to [-44.75,-13.75,10] 0t7z-lbb2-314-o0n6-iwpu-@cd1f"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "foot_screws hole [0,0,-1] from [44.75,-18.25,0] to [49.25,-13.75,10] 0t7z-em1k-314-wxdt-6l53-@hyto"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "foot_screws hole [0,0,-1] from [-49.25,13.75,0] to [-44.75,18.25,10] 0t7z-bkrc-314-6l53-wxdt-@bdpt"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "foot_screws hole [0,0,-1] from [44.75,13.75,0] to [49.25,18.25,10] 0t7z-seke-314-iwpu-o0n6-@yo3m"
+   ]
+  },
+  {
+   "name": "Foot left",
+   "faces": [
+    "arch flat [0,0,-1] from [-55,-23,0] to [-30,23,0] 0t7z-kx01-97-1agi-bdxy-@312c"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Foot right",
+   "faces": [
+    "arch flat [0,0,-1] from [30,-23,0] to [55,23,0] 0t7z-e7qj-97-1agi-6k33-@f2e8"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on case",
+   "faces": [
+    "case_screws hole [0,0,-1] from [-16.4,-17.4,46] to [-13.6,-14.6,54] 0t7z-lbb2-314-ll88-bbxg-@6fbi",
+    "case_screws hole [0,0,-1] from [-16.4,14.6,46] to [-13.6,17.4,54] 0t7z-bkrc-314-5p57-x10l-@21c7",
+    "case_screws hole [0,0,-1] from [13.6,-17.4,46] to [16.4,-14.6,54] 0t7z-em1k-314-x10l-5p57-@yekl",
+    "case_screws hole [0,0,-1] from [13.6,14.6,46] to [16.4,17.4,54] 0t7z-seke-314-bbxg-ll88-@lbu8"
+   ],
+   "through": [0,0,"92.4 mm"],
+   "force": ["100 N",0,0],
+   "supports": false
+  }
+ ]
+}

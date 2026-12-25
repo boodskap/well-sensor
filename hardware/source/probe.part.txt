@@ -1,0 +1,14 @@
+partdown 3
+part "Level sender" {
+  bought
+  designation "Submersible level sender, 4-20 mA, 12-36 V, stainless steel, vented cable, 0-5 m"
+  mass 350 g
+  color "#b8bcc0"
+  // rough: a common shape and size. Measure yours
+  param d = 28 mm in 16..32 mm "Diameter"
+  sketch half on xz { half = polygon([[0, 0], [d / 2 - 3 mm, 0], [d / 2, 3 mm], [d / 2, 92 mm], [8 mm, 104 mm], [8 mm, 120 mm], [0, 120 mm]]) }
+  body = revolve(half, axis: y)
+  sketch ports on xz { hole_side = circle(d: 5 mm, center: [0, 11 mm]) }
+  side_ports = cut(ports, depth: 40 mm)
+  frame top = place(origin: [0, 0, 120 mm], z: [0, 0, 1])
+}

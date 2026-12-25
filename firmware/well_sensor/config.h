@@ -1,0 +1,60 @@
+// Settings built into the well level sensor. The parts marked SAME must match the receiver's config.h.
+// The same program goes on every sensor: what differs from home to home (the link, the LoRaWAN
+// keys and so on) is set over USB or by radio, and kept on the sensor.
+#pragma once
+#include <stdint.h>
+
+#include "sensor_link.h"
+
+// SAME: change these 16 numbers to your own before you use the units. The ones here are public,
+// so anybody could pose as your sensor or your receiver with them.
+constexpr uint8_t LINK_KEY[16] = {0x31, 0x9C, 0x47, 0xE0, 0x5B, 0x12, 0xAA, 0x6D,
+                                  0x84, 0x3F, 0xC1, 0x70, 0x2E, 0xD9, 0x56, 0x0B};
+// SAME: radio settings for the home receiver, inside India's licence-exempt 865-868 MHz band.
+constexpr uint32_t LORA_HZ = 865402500;
+constexpr uint32_t LORA_BANDWIDTH_HZ = 125000;
+constexpr uint8_t LORA_SPREADING = 9;
+constexpr uint8_t LORA_CODING = 7;
+constexpr uint8_t LORA_SYNC = 0x12;
+constexpr uint16_t LORA_PREAMBLE = 12;
+
+constexpr uint32_t ANSWER_WAIT_MS = 1200;  // how long to listen for the receiver's answer
+
+constexpr int8_t POWER_START_DBM = 14;
+constexpr int8_t POWER_MIN_DBM = 2;
+constexpr int8_t POWER_MAX_DBM = 20;
+
+// LoRaWAN region: IN865, EU868, US915, AU915, AS923, AS923_2, AS923_3, AS923_4, KR920 or CN470.
+// US915 and AU915 usually need sub-band 2, CN470 sub-band 1, the others 0.
+#define LORAWAN_REGION IN865
+constexpr uint8_t LORAWAN_SUB_BAND = 0;
+constexpr uint8_t LORAWAN_PORT = 1;
+// The Things Network allows 30 s of sending a day, which is 1250 ms an hour.
+constexpr uint32_t LORAWAN_AIRTIME_MS_PER_HOUR = 1250;
+
+// What this product is, and its settings with their first values. They can be changed on the
+// receiver's web page, from the LoRaWAN gateway and over USB.
+constexpr sensorlink::ProductCode PRODUCT = sensorlink::kWellProduct;
+constexpr const char* PRODUCT_NAME = "Well level";
+static const sensorlink::Item PRODUCT_SETTINGS[] = {
+    {sensorlink::kPeriodS, 900},
+    {sensorlink::kEmptyMm, 10000},     // from the cover's top down to the hanging sender's tip
+    {sensorlink::kFullMm, 6000},       // from the cover's top down to the water when the well is full
+    {sensorlink::kScale, 5000},        // the sender's range in millimetres of water: 5000 for 0 to 5 m
+    {sensorlink::kOffset, 0},          // millimetres added to the water above the sender
+    {sensorlink::kThreshold, 20},      // warn below this level in percent. 0 turns the warning off
+    {sensorlink::kAlarmDelayMin, 15},  // but only when it stays low this long
+};
+
+// Between reports it looks at the water this often.
+constexpr uint32_t LOOK_EVERY_MS = 300000;
+
+// After it gets power, a sender first shows a current that means nothing. It is not believed before
+// this time, and then only once it holds still. Raise it if your sender's sheet asks for longer.
+constexpr uint32_t WARM_UP_MS = 500;
+constexpr uint32_t LONGEST_LOOK_MS = 3000;  // the sender is switched off after this, settled or not
+
+// Battery limits for a 3.7 V lithium cell
+constexpr uint16_t BATTERY_SAVE_MV = 3550;    // below this, report hourly
+constexpr uint16_t BATTERY_STOP_MV = 3300;    // below this, stop measuring and wait for sun
+constexpr uint16_t BATTERY_SAVE_PERIOD_S = 3600;

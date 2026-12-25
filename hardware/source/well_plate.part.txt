@@ -1,0 +1,39 @@
+partdown 3
+part "Well plate" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#3f7cac"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+
+  param plate_d = 140 mm in 130..200 mm "Plate diameter"
+  param plate_t = 12 mm in 9..16 mm "Plate thickness"
+  // why: 1 mm less than a 35 mm hole saw, the same hole as the tank sensor's
+  param neck_d = 34 mm in 32..60 mm "Neck, 1 mm less than the hole in the cover"
+  param neck_h = 14 mm in 6..40 mm "Neck below the plate"
+  param gland_d = 15.8 mm in 12.4..20.6 mm "Hole for the gland's thread"
+  param nut_room = 24 mm in 20..27 mm "Room for the gland's nut"
+  let web = 4 mm
+
+  // why: much larger than the hole it closes, so it cannot follow the probe into the well
+  sketch plate_plan on xy { outline = circle(d: plate_d) }
+  plate = extrude(plate_plan, plate_t)
+  // Neck that drops into the cover's hole, so that the plate cannot slide
+  sketch neck_plan on plate.bottom { neck = circle(d: neck_d) }
+  neck = extrude(neck_plan, neck_h)
+  neck_root = fillet(edges(plate.bottom, neck.sides, concave), 1.5 mm)
+  // Room for the gland's nut, from below
+  sketch nut_plan on neck.end { room = circle(d: nut_room) }
+  nut_pocket = cut(nut_plan, depth: neck_h + plate_t - web)
+  // The gland stands here and holds the cable
+  gland_hole = hole(plate.top, at: [0, 0], d: gland_d)
+  // Four 5 mm screws into the well's cover
+  cover_screws = hole(plate.top, at: ring(center: [0, 0], d: plate_d - 22 mm, count: 4, start: 45 deg), d: 5.5 mm)
+  // Pilots for the stand's four 4 mm screws. They stop short of the well
+  stand_pilots = hole(plate.top, at: [[-47 mm, -16 mm], [47 mm, -16 mm], [-47 mm, 16 mm], [47 mm, 16 mm]], d: 3.3 mm, depth: 10 mm)
+  // Rain runs off the rim, and bare feet meet no sharp edge
+  rim = fillet(edges(plate.top, plate.sides), 3 mm)
+
+  frame seat = place(plate.top, at: [0, 0])
+  frame under = place(plate.bottom, at: [0, 0])
+  frame print_bed = place(plate.top, at: [30 mm, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "15 V step-up board" {
+  bought
+  designation "MT3608 step-up board, set to 15 V"
+  mass 4 g
+  color "#2f5f9d"
+  // rough: room for the board with its parts. Measure yours
+  param x = 37 mm in 3..40 mm "Length"
+  param y = 17.5 mm in 3..28 mm "Width"
+  param z = 14 mm in 1..15 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

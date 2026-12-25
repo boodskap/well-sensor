@@ -1,0 +1,35 @@
+partdown 3
+part "Stand" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#e9e5db"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+
+  // why: leaves room to tighten the gland and to see the cable stop
+  param room_h = 46 mm in 40..70 mm "Room below the case"
+  param depth = 46 mm in 46..60 mm "Depth, as the case"
+  param deck_t = 8 mm in 7..12 mm "Deck thickness"
+  let half = 37 mm
+  let foot_x = 57 mm
+  let foot_t = 10 mm
+  let wall = 8 mm
+  let top = room_h + deck_t
+
+  // One arch with two feet. It prints lying on its back, so its layers run along the bends
+  sketch arch_plan on xz(-depth / 2) {
+    arch = polygon([[-foot_x, 0], [-half + wall, 0], [-half + wall, room_h], [half - wall, room_h], [half - wall, 0], [foot_x, 0], [foot_x, foot_t], [half, foot_t], [half, top], [-half, top], [-half, foot_t], [-foot_x, foot_t]], corner: [2 mm, 1 mm, 9 mm, 9 mm, 1 mm, 2 mm, 3 mm, 7 mm, 1 mm, 1 mm, 7 mm, 3 mm])
+  }
+  arch = extrude(arch_plan, depth)
+
+  // STANDARD MOUNT: four M2.5 screws come up through the deck into the case's base
+  case_screws = hole(arch.near([0, 20 mm, room_h + deck_t]), at: [[-15 mm, 16 mm, room_h + deck_t], [15 mm, 16 mm, room_h + deck_t], [15 mm, -16 mm, room_h + deck_t], [-15 mm, -16 mm, room_h + deck_t]], d: 2.8 mm)
+  // The sender's cable goes straight up into the case
+  cable_hole = hole(arch.near([0, 20 mm, room_h + deck_t]), at: [[0, 0, room_h + deck_t]], d: 12 mm)
+  // Four 4 mm screws into the plate, outside the case so that a screwdriver reaches them
+  sketch foot_plan on xy(foot_t) { holes = repeat(circle(d: 4.5 mm), at: [[-47 mm, -16 mm], [47 mm, -16 mm], [-47 mm, 16 mm], [47 mm, 16 mm]]) }
+  foot_screws = cut(foot_plan, depth: foot_t)
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, top], z: [0, 0, 1])
+  frame print_bed = place(arch.start, at: [0, 0])
+}

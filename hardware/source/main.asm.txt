@@ -1,0 +1,43 @@
+partdown 3
+assembly "Solar well level sensor" {
+  use base = part("base.part", cable_d: 8.5 mm)
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use booster = part("booster.part")
+  use panel = part("panel.part")
+  use stand = part("stand.part")
+  use well_plate = part("well_plate.part")
+  use gland = part("gland.part")
+  use gasket = part("gasket.part")
+  use probe = part("probe.part")
+
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  frame battery_at = place(origin: [0, 0, 9.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1])
+  frame booster_at = place(origin: [-11.5 mm, -5 mm, 17.35 mm], z: [0, 0, 1])
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+  joint radio_in = fixed(radio_at, radio.foot)
+  joint booster_in = fixed(booster_at, booster.foot)
+
+  joint stand_on = fixed(base.home, stand.seat, same_way: true)
+  joint plate_on = fixed(stand.foot, well_plate.seat)
+  joint gland_on = fixed(well_plate.seat, gland.foot)
+  joint gasket_on = fixed(well_plate.under, gasket.top)
+
+  // The sender hangs in the water, up to 30 m of cable below. Here it is drawn close by.
+  frame probe_at = place(origin: [0, 0, -190 mm], z: [0, 0, 1])
+  joint probe_hangs = fixed(probe_at, probe.top, same_way: true)
+}
