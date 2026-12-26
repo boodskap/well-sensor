@@ -193,6 +193,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. **Use version 0.3.** In version 0.1, two pins came too close to the tray's screws, and version 0.2 has only one of the two surge diodes. The version is printed on the back.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/well_sensor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What is different from the hand wiring**
 
 - The step-up converter is on the board, and two resistors set it to 15 V. There is no screw to turn.
