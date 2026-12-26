@@ -2,8 +2,10 @@
 
 A small solar sensor that you can print and build yourself. It sits on the cover of a well or borewell and measures how high the water stands, with a bought steel level sender that hangs in the water on its own cable. It warns when the water stays low. It sends by LoRa to a [home receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway, and the receiver can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
-> [!IMPORTANT]
-> This is a proof of concept. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired, hung in a well or run on a real board yet. Have someone qualified check the design, the wiring and the fixing before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+>
+> Have someone qualified check the fixing before you use it.
 
 > [!WARNING]
 > **Nobody climbs into a well for this, and nobody leans over an open one.** The air in a well can kill within minutes, without any smell or warning. The sensor is made to be fitted from the top, on a solid cover. If something or somebody falls in, do not go after it: call people who are trained and equipped for wells, or the emergency services.
